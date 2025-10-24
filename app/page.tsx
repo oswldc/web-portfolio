@@ -392,13 +392,13 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Notes-app Project */}
+              {/* Screener Project */}
               <div className="p-6 group">
                 <div className="project-card rounded-lg overflow-hidden">
                   <div className="aspect-video relative overflow-hidden">
                     <img
-                      src="./img/dicoding.jpg?height=300&width=500&text=Notes+app+Backend"
-                      alt="Notes-app Preview"
+                      src="./img/github.png?height=300&width=500&text=Screener+Backend+App"
+                      alt="Screener"
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                     <div
@@ -413,7 +413,7 @@ export default function Home() {
                         size="sm"
                         className="rounded-md"
                       >
-                        <a href="https://github.com/oswldc/notes-app-back-end">
+                        <a href="https://github.com/oswldc/Screener">
                           View Project
                           <ExternalLink className="ml-2 h-4 w-4" />
                         </a>
@@ -422,10 +422,10 @@ export default function Home() {
                   </div>
                   <div className="p-4 space-y-2">
                     <div className="flex justify-between items-start">
-                      <h3 className="font-bold text-xl">Notes-app Back-end</h3>
+                      <h3 className="font-bold text-xl">Screener</h3>
                       <div className="flex gap-2">
                         <Link
-                          href="https://github.com/oswldc/notes-app-back-end"
+                          href="https://github.com/oswldc/Screener"
                           style={{
                             color: mutedTextColor,
                           }}
@@ -436,14 +436,15 @@ export default function Home() {
                       </div>
                     </div>
                     <p className="text-sm" style={{ color: mutedTextColor }}>
-                      The backend of the Notes-App is built using Node.JS. It
-                      supports features such as note creation, editing,
-                      categorization, and secure cloud storage, ensuring a
-                      seamless and scalable experience for users.
+                      Screener is a backend system for automatically evaluating
+                      candidates based on CVs and Project Reports, using Gemini
+                      API and ChromaDB models for semantic analysis.
                     </p>
                     <div className="flex flex-wrap gap-2 pt-2">
                       <span className="tag">Node Js</span>
-                      <span className="tag">REST API</span>
+                      <span className="tag">PostgreSQL</span>
+                      <span className="tag">ChromaDb</span>
+                      <span className="tag">Gemini API</span>
                     </div>
                   </div>
                 </div>
