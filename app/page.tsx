@@ -455,7 +455,7 @@ export default function Home() {
                 <div className="project-card rounded-lg overflow-hidden">
                   <div className="aspect-video relative overflow-hidden">
                     <img
-                      src="./img/dicoding.jpg?height=300&width=500&text=Asclepius+Backend+App"
+                      src="./img/codex.png?height=300&width=500&text=Asclepius+Backend+App"
                       alt="Asclepius Backend Preview"
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
@@ -471,7 +471,7 @@ export default function Home() {
                         size="sm"
                         className="rounded-md"
                       >
-                        <a href="https://github.com/oswldc/submission-oswaldo">
+                        <a href="https://github.com/oswldc/codex">
                           View Project
                           <ExternalLink className="ml-2 h-4 w-4" />
                         </a>
@@ -480,10 +480,10 @@ export default function Home() {
                   </div>
                   <div className="p-4 space-y-2">
                     <div className="flex justify-between items-start">
-                      <h3 className="font-bold text-xl">Asclepius Backend</h3>
+                      <h3 className="font-bold text-xl">Codex</h3>
                       <div className="flex gap-2">
                         <Link
-                          href="https://github.com/oswldc/submission-oswaldo"
+                          href="https://github.com/oswldc/codex"
                           style={{
                             color: mutedTextColor,
                           }}
@@ -494,13 +494,16 @@ export default function Home() {
                       </div>
                     </div>
                     <p className="text-sm" style={{ color: mutedTextColor }}>
-                      Deploying machine learning model for checking cancer in
-                      google cloud platfrom
+                      A smooth, polished comic and manga reader for Android,
+                      built with Flutter. Codex supports CBZ, ZIP, and PDF
+                      formats with a focus on performance and reading comfort —
+                      featuring lazy loading, smart caching, dual-page mode, and
+                      full manga (RTL) support.
                     </p>
                     <div className="flex flex-wrap gap-2 pt-2">
-                      <span className="tag">Google Cloud Platform</span>
-                      <span className="tag">Cloud Run</span>
-                      <span className="tag">Cloud Storage</span>
+                      <span className="tag">Mobile Development</span>
+                      <span className="tag">Flutter</span>
+                      <span className="tag">Dart</span>
                     </div>
                   </div>
                 </div>
@@ -553,7 +556,7 @@ export default function Home() {
                             ></div>
                             <span>{skill}</span>
                           </div>
-                        )
+                        ),
                       )}
                     </div>
                   </div>
@@ -575,7 +578,7 @@ export default function Home() {
                             ></div>
                             <span>{skill}</span>
                           </div>
-                        )
+                        ),
                       )}
                     </div>
                   </div>
@@ -654,7 +657,7 @@ export default function Home() {
                 className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-background/80 p-2 rounded-full shadow-md hover:bg-background/90 transition-all"
                 onClick={() => {
                   const container = document.getElementById(
-                    'certificates-container'
+                    'certificates-container',
                   );
                   if (container) {
                     container.scrollBy({
@@ -914,7 +917,7 @@ export default function Home() {
                 className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-background/80 p-2 rounded-full shadow-md hover:bg-background/90 transition-all"
                 onClick={() => {
                   const container = document.getElementById(
-                    'certificates-container'
+                    'certificates-container',
                   );
                   if (container) {
                     container.scrollBy({
