@@ -55,8 +55,8 @@ function WebGLStage() {
         <Canvas
           dpr={[1, 1.5]}
           camera={{
-            position: [0, 0, 9],
-            fov: 40,
+            position: [0, 0, 12],
+            fov: 50,
             near: 0.1,
             far: 100,
           }}

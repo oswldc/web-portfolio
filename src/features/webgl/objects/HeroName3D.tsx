@@ -18,7 +18,7 @@ function HeroName3D({ pointerRef, reduceMotion }: HeroName3DProps) {
   const { viewport } = useThree();
 
   // Keep the name inside the viewport on smaller screens.
-  const scale = Math.min(0.9, viewport.width / 8.5);
+  const scale = Math.min(1.0, viewport.width / 7.5);
 
   useFrame((state, delta) => {
     if (reduceMotion || !groupRef.current) return;
@@ -46,7 +46,7 @@ function HeroName3D({ pointerRef, reduceMotion }: HeroName3DProps) {
       delta,
     );
 
-    // Subtle floating movement.
+    // Subtle floating movement (hanya sumbu Y; posisi X tetap dari offset).
     const targetY = Math.sin(state.clock.elapsedTime * 0.6) * 0.035;
 
     group.position.y = THREE.MathUtils.damp(
@@ -59,11 +59,11 @@ function HeroName3D({ pointerRef, reduceMotion }: HeroName3DProps) {
 
   return (
     <group scale={scale}>
-      <group ref={groupRef}>
+      <group ref={groupRef} position={[-0.05, 0, 0]}>
         <Center>
           <Text3D
             font={FONT_URL}
-            size={0.72}
+            size={1.5}
             height={0.14}
             curveSegments={12}
             bevelEnabled
