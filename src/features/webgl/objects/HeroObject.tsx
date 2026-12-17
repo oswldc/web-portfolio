@@ -66,7 +66,11 @@ function HeroObject({ reduceMotion }: HeroObjectProps) {
       <mesh position={[1.2, 0.8, 0.2]}>
         <icosahedronGeometry args={[0.12, 1]} />
 
-        <meshStandardMaterial color="#3457db" roughness={0.3} metalness={0.5} />
+        <meshStandardMaterial
+          color="#4c6ad8ff"
+          roughness={0.3}
+          metalness={0.5}
+        />
       </mesh>
 
       {/* Small accent object */}

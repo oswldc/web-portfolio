@@ -609,7 +609,72 @@ main {
   margin-top: 60px;
 }
 
+/* Playground ASCII backdrop */
+
+.playground {
+  position: relative;
+  isolation: isolate;
+
+  scroll-margin-top: 100px;
+
+  background: #1b1456;
+  color: #eceaf5;
+}
+
+.playground-ascii-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  pointer-events: none;
+}
+
+.playground-ascii-bg::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    180deg,
+    rgba(27, 20, 86, 0.3),
+    rgba(27, 20, 86, 0) 45%,
+    rgba(27, 20, 86, 0.4)
+  );
+}
+
+.playground-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.playground .section-label {
+  color: rgba(236, 234, 245, 0.55);
+}
+
+.playground h2 span {
+  color: #a5d8ff;
+}
+
+.playground .tech-group > span {
+  color: rgba(236, 234, 245, 0.55);
+}
+
+.playground .tech-item {
+  color: #eceaf5;
+  border-color: rgba(236, 234, 245, 0.22);
+}
+
+.playground .tech-item:hover {
+  color: #1b1456;
+  background: #eceaf5;
+  border-color: #eceaf5;
+}
+
 .tech-grid {
+
   margin-top: 80px;
 
   display: grid;
@@ -960,6 +1025,7 @@ main {
 
 .hero.hero--centered {
   width: 100%;
+  max-width: none;
 
   min-height: calc(100svh - 70px);
 
@@ -1026,6 +1092,25 @@ main {
   margin-inline: auto;
 }
 
+/* Status loading aset 3D */
+.hero-stage-status {
+  position: absolute;
+  top: clamp(10px, 2.5vw, 24px);
+  right: clamp(10px, 2.5vw, 24px);
+
+  z-index: 3;
+
+  color: rgba(255, 255, 255, 0.65);
+
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  pointer-events: none;
+}
+
 /* Canvas is the background layer */
 
 .hero-canvas {
@@ -1059,38 +1144,30 @@ main {
 .hero-role-layer {
   position: absolute;
 
-  top: 53%;
-  left: 50%;
+  left: var(--hero-name-left, 10%);
+  top: calc(100% - var(--hero-name-bottom, 12%) + 10px);
 
   z-index: 3;
 
   width: max-content;
-  max-width: calc(100% - 24px);
+  max-width: calc(100% - var(--hero-name-left, 10%) - 24px);
 
   display: flex;
   align-items: center;
-  justify-content: center;
-
-  transform: translate(-50%, -50%);
+  justify-content: flex-start;
 }
 
 /* Scramble text */
 
 .hero-role-scramble {
   appearance: none;
+  position: relative;
 
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: var(--radius-sm);
+  border: 0;
+  padding: 0;
 
-  padding: 0.35em 0.65em 0.4em;
-
-  background: rgba(238, 237, 231, 0.88);
-  color: var(--color-text);
-
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-
-  box-shadow: 0 8px 30px rgba(23, 25, 35, 0.09);
+  background: none;
+  color: rgba(255, 255, 255, 0.9);
 
   font-family: var(--font-display);
   font-size: clamp(15px, 2.2vw, 26px);
@@ -1103,18 +1180,25 @@ main {
 
   cursor: pointer;
 
-  transition:
-    border-color 250ms ease,
-    box-shadow 250ms ease;
+  text-shadow: 0 1px 14px rgba(16, 20, 60, 0.35);
+
+  transition: color 250ms ease;
+}
+
+/* Area tap/klik minimal 44px tanpa mengubah posisi visual teks. */
+.hero-role-scramble::before {
+  content: "";
+
+  position: absolute;
+  inset: -16px -12px;
 }
 
 .hero-role-scramble:hover {
-  border-color: var(--color-primary);
-  box-shadow: 0 10px 35px rgba(255, 255, 255, 0.1);
+  color: #ffffff;
 }
 
 .hero-role-scramble:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid #ffffff;
   outline-offset: 5px;
 }
 
@@ -1140,6 +1224,11 @@ main {
 .hero-cta .text-link:hover {
   color: #ffffff;
   border-bottom-color: #ffffff;
+}
+
+/* Ring fokus global berwarna biru tidak terlihat di atas hero biru. */
+.hero-cta .text-link:focus-visible {
+  outline-color: #ffffff;
 }
 
 /* Accessible heading */
@@ -1179,11 +1268,10 @@ main {
   .hero--centered .hero-topline,
   .hero--centered .hero-index {
     gap: 10px 20px;
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .hero-role-scramble {
     font-size: clamp(13px, 4vw, 18px);
-    padding: 0.4em 0.55em;
   }
 }

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { ReactLenis } from "lenis/react";
+import { useReducedMotion } from "motion/react";
 import "lenis/dist/lenis.css";
 
 interface SmoothScrollProviderProps {
@@ -8,13 +9,15 @@ interface SmoothScrollProviderProps {
 }
 
 function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
+  const shouldReduceMotion = Boolean(useReducedMotion());
+
   return (
     <>
       <ReactLenis
         root
         options={{
-          lerp: 0.1,
-          smoothWheel: true,
+          lerp: shouldReduceMotion ? 1 : 0.1,
+          smoothWheel: !shouldReduceMotion,
           syncTouch: false,
           anchors: true,
         }}

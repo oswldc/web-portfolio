@@ -88,7 +88,7 @@ function ScrambleOnHover({
       aria-label={text}
       onHoverStart={scramble}
       onFocus={scramble}
-      whileHover={shouldReduceMotion ? undefined : { color: "#3457db" }}
+      onClick={scramble}
     >
       <span aria-hidden="true">{displayText}</span>
     </motion.button>

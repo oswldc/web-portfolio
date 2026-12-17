@@ -7,16 +7,30 @@ import { CAMERA_Z, BACK_Z } from "./types";
 
 /**
  * Latar belakang di belakang teks kaca.
- * Digunakan transparan (opacity rendah) agar gradien CSS hero section
- * (di .webgl-stage) tetap terlihat di belakang kaca, sambil masih memberikan
- * warna biru yang bisa direfraksi oleh permukaan kaca.
+ *
+ * Plane ini sengaja OPAQUE dan TIDAK terkena cahaya (meshBasicMaterial):
+ *
+ * 1. Kaca (meshPhysicalMaterial dengan transmission) hanya membiaskan objek
+ *    opaque. Objek `transparent` tidak masuk ke buffer transmisi, jadi plane
+ *    transparan tidak pernah terlihat oleh kaca. Kalau di belakang kaca tidak
+ *    ada objek opaque dan canvasnya transparan, three.js mengisi buffer itu
+ *    dengan putih setengah-transparan, sehingga huruf tampak putih keruh.
+ * 2. meshBasicMaterial + toneMapped={false} menggambar warna persis seperti
+ *    yang ditulis. meshStandardMaterial dihitung dengan cahaya/environment,
+ *    jadi warna yang sampai ke layar berbeda dari hex-nya; kalau transparan,
+ *    ia juga dicampur dengan CSS di belakang canvas.
+ *
+ * `color` harus sama persis dengan background hero di CSS. Canvas sebaiknya
+ * memenuhi seluruh hero, supaya tepi canvas tidak terlihat.
  */
 export function Backdrop({
   pointerRef,
   reduceMotion,
+  color,
 }: {
   pointerRef: PointerRef;
   reduceMotion: boolean;
+  color: string;
 }) {
   const field = useRef<THREE.Group>(null!);
   const plane = useRef<THREE.Mesh>(null!);
@@ -54,12 +68,7 @@ export function Backdrop({
     <group ref={field}>
       <mesh ref={plane} position={[0, 0, BACK_Z]}>
         <planeGeometry args={[1, 1]} />
-        <meshStandardMaterial
-          color="#4365e9"
-          toneMapped={false}
-          transparent
-          opacity={0.15}
-        />
+        <meshBasicMaterial color={color} toneMapped={false} />
       </mesh>
     </group>
   );

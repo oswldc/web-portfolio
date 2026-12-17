@@ -63,6 +63,7 @@
   min-height: 300px;
 
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
 
@@ -72,6 +73,20 @@
   background:
     radial-gradient(circle at center, #7891fa, transparent 65%),
     linear-gradient(140deg, #4365e9, #20399c);
+}
+
+.webgl-fallback-name {
+  position: relative;
+  z-index: 1;
+
+  color: #ffffff;
+
+  font-family: var(--font-display);
+  font-size: clamp(32px, 7vw, 72px);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 0.92;
+  text-align: center;
 }
 
 .webgl-fallback-label,
@@ -95,8 +110,12 @@
 }
 
 .fallback-orb {
+  position: absolute;
+
   width: 55%;
   aspect-ratio: 1;
+
+  opacity: 0.6;
 
   border-radius: 50%;
 

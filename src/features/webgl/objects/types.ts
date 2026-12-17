@@ -11,7 +11,7 @@ export type PointerRef = MutableRefObject<PointerPosition>;
 /* Konstanta                                                          */
 /* ------------------------------------------------------------------ */
 
-export const CAMERA_Z = 10; // jarak kamera ke teks
+export const CAMERA_Z = 12; // jarak kamera ke teks (sama dengan posisi kamera di WebGLStage)
 export const BACK_Z = -4; // posisi bidang latar di belakang teks
 export const STICKER_COUNT = 16;
 
