@@ -4,7 +4,7 @@ function MarqueeBand() {
   return (
     <div className="marquee-band theme-blue">
       <VelocityMarquee
-        text="FULL-STACK DEVELOPER · CLOUD ENGINEER · BUILDING DIGITAL EXPERIENCES"
+        text="FULL-STACK DEVELOPER · CLOUD ENGINEER · MOBILE DEVELOPER"
         baseVelocity={1.4}
       />
     </div>

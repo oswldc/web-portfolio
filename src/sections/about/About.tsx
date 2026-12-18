@@ -1,71 +1,113 @@
-import MaskText from "../../components/animations/MaskText";
-import Parallax from "../../components/animations/Parallax";
+import { useRef } from "react";
+
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
+
+import ScrollTextReveal from "../../components/animations/ScrollTextReveal";
 import ScrambleText from "../../components/animations/ScrambleText";
 
-const PARAGRAPHS = [
-  "I build user-friendly, efficient web applications as a full-stack developer and cloud engineer.",
-  "Exploring new tools and technologies is what I genuinely enjoy: new frameworks, side projects, and the occasional deep dive into how things work.",
-  "In my free time you'll find me playing video games, reading manga, or watching movies. They entertain me, and they inspire a lot of my ideas in tech.",
+const MANIFESTO = [
+  "As a kid, I could spend hours playing games, reading comics, or drawing whatever crossed my mind.",
+  <>
+    Games gave me <span className="about-accent">worlds to explore</span>. Comics
+    gave me stories to get lost in. Drawing gave me a way to{" "}
+    <span className="about-accent">create worlds of my own</span>.
+  </>,
+  "I've always been fascinated by the little details, the characters, and the imagination behind the things I like.",
+  <>
+    Eventually, that curiosity found its way into technology. Now I spend my time
+    building things on a screen, turning ideas into{" "}
+    <span className="about-accent">
+      something people can actually experience
+    </span>
+    .
+  </>,
 ];
 
+const FINAL_LINE = (
+  <>
+    I guess I'm still that kid with a pencil and too many ideas — just working on
+    a <span className="about-outline">different kind of canvas</span>.
+  </>
+);
+
 function About() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const shouldReduceMotion = Boolean(useReducedMotion());
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"],
+  });
+
+  const manifestoOpacity = useTransform(scrollYProgress, [0.7, 0.82], [1, 0]);
+  const manifestoY = useTransform(scrollYProgress, [0.7, 0.82], [0, -32]);
+
+  const portraitClip = useTransform(
+    scrollYProgress,
+    [0.72, 0.92],
+    ["inset(100% 0 0 0)", "inset(0% 0 0 0)"],
+  );
+  const portraitScale = useTransform(scrollYProgress, [0.72, 0.92], [1.12, 1]);
+
+  const captionOpacity = useTransform(scrollYProgress, [0.86, 0.94], [0, 1]);
+  const captionY = useTransform(scrollYProgress, [0.86, 0.94], [12, 0]);
+
   return (
-    <section id="about" className="about-shell theme-paper">
-      <div className="section about">
-        <div className="section-label">
-          <ScrambleText text="01 — ABOUT" />
-          <ScrambleText text="A LITTLE INTRODUCTION" />
-        </div>
-
-        <MaskText
-          as="h2"
-          className="about-statement"
-          lines={[
-            "I'm a full-stack",
-            "developer &",
-            <span className="about-outline" key="outline">
-              cloud engineer.
-            </span>,
-          ]}
-        />
-
-        <div className="about-grid">
-          <figure className="about-figure">
-            <Parallax speed={0.18}>
-              <div className="about-figure-frame">
-                <img
-                  src="/images/projects/codex.webp"
-                  alt="Codex comic reader interface"
-                  loading="lazy"
-                />
-              </div>
-            </Parallax>
-
-            <figcaption>
-              <span>CODEX · OFFLINE COMIC READER</span>
-              <span>SIDE PROJECT</span>
-            </figcaption>
-          </figure>
-
-          <div className="about-copy">
-            {PARAGRAPHS.map((paragraph, index) => (
-              <Parallax
-                key={paragraph.slice(0, 16)}
-                speed={0.08 + index * 0.04}
-              >
-                <p>{paragraph}</p>
-              </Parallax>
-            ))}
+    <section id="about" ref={sectionRef} className="about-shell theme-paper">
+      <div className="about">
+        <div className="about-pin">
+          <div className="section-label about-label">
+            <ScrambleText text="01 — ABOUT" />
+            <ScrambleText text="A LITTLE INTRODUCTION" />
           </div>
-        </div>
 
-        <p className="about-closing">
-          Web development is more than writing code.
-          <span className="accent">
-            {" "}
-            It's about creating experiences people enjoy using.
-          </span>
-        </p>
+          <motion.div
+            className="about-manifesto-wrap"
+            style={
+              shouldReduceMotion
+                ? undefined
+                : { opacity: manifestoOpacity, y: manifestoY }
+            }
+          >
+            <ScrollTextReveal
+              className="about-manifesto"
+              paragraphs={MANIFESTO}
+              progress={scrollYProgress}
+              revealEnd={0.68}
+            />
+          </motion.div>
+
+          <motion.figure
+            className="about-portrait"
+            style={shouldReduceMotion ? undefined : { clipPath: portraitClip }}
+          >
+            <div className="about-portrait-media">
+              <motion.img
+                src="/images/projects/codex.webp"
+                alt="Codex comic reader interface"
+                loading="lazy"
+                decoding="async"
+                style={shouldReduceMotion ? undefined : { scale: portraitScale }}
+              />
+            </div>
+
+            <motion.figcaption
+              className="about-portrait-caption"
+              style={
+                shouldReduceMotion
+                  ? undefined
+                  : { opacity: captionOpacity, y: captionY }
+              }
+            >
+              {FINAL_LINE}
+            </motion.figcaption>
+          </motion.figure>
+        </div>
       </div>
     </section>
   );
