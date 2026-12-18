@@ -8,9 +8,9 @@
 
 .certificates-container {
   width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding-inline: clamp(24px, 7vw, 110px);
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--page-padding);
 }
 
 /* ========================================
@@ -91,7 +91,8 @@
 
   width: max-content;
 
-  padding-inline: clamp(24px, 7vw, 110px);
+  /* Sejajar dengan tepi konten container, termasuk saat viewport > 1440px. */
+  padding-inline: var(--edge-inset);
 
   will-change: transform;
 }
@@ -101,7 +102,7 @@
   align-items: center;
   gap: 20px;
 
-  padding-inline: clamp(24px, 7vw, 110px);
+  padding-inline: var(--edge-inset);
 }
 
 .certificates-rail-hint {
@@ -275,10 +276,6 @@
     padding-block: 100px;
   }
 
-  .certificates-container {
-    padding-inline: 22px;
-  }
-
   .certificates-title {
     font-size: clamp(52px, 15vw, 80px);
   }
@@ -286,7 +283,6 @@
   .certificates-track {
     grid-template-columns: 1fr;
     gap: 20px;
-    padding-inline: 22px;
   }
 
   .certificate-body {

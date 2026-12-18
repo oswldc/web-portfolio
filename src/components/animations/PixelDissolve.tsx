@@ -7,7 +7,7 @@ import {
   useTransform,
 } from "motion/react";
 
-import { HERO_BLUE, PAPER } from "../../styles/palette";
+import { HERO_BLUE } from "../../styles/palette";
 
 type SweepDirection = "up" | "down" | "left" | "right";
 
@@ -30,7 +30,6 @@ function hexToRgb(hex: string): [number, number, number] {
 }
 
 const FROM = hexToRgb(HERO_BLUE);
-const TO = hexToRgb(PAPER);
 
 /** Deterministic 0..1 noise per cell, so the edge stays stable across resizes. */
 function cellNoise(x: number, y: number): number {
@@ -76,14 +75,14 @@ function PixelDissolve({
 
   const { scrollYProgress } = useScroll({
     target: pinRef,
-    offset: ["start start", "end end"],
+    offset: ["start end", "end end"],
   });
 
-  const dissolve = useTransform(scrollYProgress, [0.12, 0.88], [0, 1], {
-    clamp: true,
-  });
-
-  const captionOpacity = useTransform(scrollYProgress, [0.72, 0.94], [0, 1]);
+  const captionOpacity = useTransform(
+    scrollYProgress,
+    [0.55, 0.8, 0.95, 1],
+    [0, 1, 1, 0],
+  );
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -101,13 +100,18 @@ function PixelDissolve({
       const data = image.data;
 
       for (let index = 0; index < thresholds.length; index += 1) {
-        const color = progress > thresholds[index] ? TO : FROM;
         const offset = index * 4;
 
-        data[offset] = color[0];
-        data[offset + 1] = color[1];
-        data[offset + 2] = color[2];
-        data[offset + 3] = 255;
+        if (progress > thresholds[index]) {
+          // Revealed cells go transparent so the content underneath (marquee,
+          // About) shows through instead of a flat paper screen.
+          data[offset + 3] = 0;
+        } else {
+          data[offset] = FROM[0];
+          data[offset + 1] = FROM[1];
+          data[offset + 2] = FROM[2];
+          data[offset + 3] = 255;
+        }
       }
 
       context.putImageData(image, 0, 0);
@@ -144,7 +148,7 @@ function PixelDissolve({
         }
       }
 
-      draw(dissolve.get());
+      draw(scrollYProgress.get());
     };
 
     const observer = new ResizeObserver(resize);
@@ -155,9 +159,9 @@ function PixelDissolve({
       observer.disconnect();
       drawRef.current = () => {};
     };
-  }, [cellSize, direction, dissolve, edge]);
+  }, [cellSize, direction, edge, scrollYProgress]);
 
-  useMotionValueEvent(dissolve, "change", (value) => {
+  useMotionValueEvent(scrollYProgress, "change", (value) => {
     drawRef.current(value);
   });
 

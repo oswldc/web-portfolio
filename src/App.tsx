@@ -4,7 +4,6 @@ import SiteHeader from "./components/layout/SiteHeader";
 import SiteFooter from "./components/layout/SiteFooter";
 import MarqueeBand from "./components/layout/MarqueeBand";
 
-import ScrollProgress from "./components/feedback/ScrollProgress";
 import PixelDissolve from "./components/animations/PixelDissolve";
 
 import Hero from "./sections/hero/Hero";
@@ -17,14 +16,12 @@ import Contact from "./sections/contact/Contact";
 function App() {
   return (
     <SmoothScrollProvider>
-      <ScrollProgress />
-
       <SiteHeader />
 
       <main>
         <Hero />
-        <PixelDissolve />
         <MarqueeBand />
+        <PixelDissolve cellSize={22} />
         <About />
         <SelectedWorks />
         <Playground />

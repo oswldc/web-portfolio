@@ -16,7 +16,6 @@ function Hero() {
   });
 
   const topY = useTransform(scrollYProgress, [0, 1], [0, 34]);
-  const indexY = useTransform(scrollYProgress, [0, 1], [0, -34]);
   const stageY = useTransform(scrollYProgress, [0, 1], [0, -90]);
   const stageScale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
   const stageOpacity = useTransform(
@@ -104,21 +103,6 @@ function Hero() {
           <span className="hero-scroll-line" />
         </motion.div>
       </div>
-
-      {/* BOTTOM LABEL */}
-      <motion.div
-        className="hero-index"
-        style={shouldReduceMotion ? undefined : { y: indexY }}
-        initial={shouldReduceMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{
-          duration: shouldReduceMotion ? 0 : 0.8,
-          delay: 0.8,
-        }}
-      >
-        <span>PORTFOLIO — 2026</span>
-        <span>00 / 06</span>
-      </motion.div>
     </section>
   );
 }

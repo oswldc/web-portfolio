@@ -70,6 +70,14 @@
 
   --page-padding: clamp(20px, 5vw, 80px);
 
+  /* Jarak tepi untuk elemen full-bleed yang memuat konten (hero, rail
+     certificates): membuat tepi konten sejajar dengan container terpusat.
+     Persentase mengacu pada lebar containing block elemen pemakainya. */
+  --edge-inset: max(
+    var(--page-padding),
+    calc((100% - var(--container-width)) / 2 + var(--page-padding))
+  );
+
   /* ========================================
      BORDER & SHADOW
   ======================================== */

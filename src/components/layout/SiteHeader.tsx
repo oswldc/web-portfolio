@@ -1,3 +1,5 @@
+import ScrollProgress from '../feedback/ScrollProgress'
+
 const navigation = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
@@ -26,6 +28,8 @@ function SiteHeader() {
         <span className="status-dot" />
         Available for opportunities
       </span>
+
+      <ScrollProgress />
     </header>
   )
 }
