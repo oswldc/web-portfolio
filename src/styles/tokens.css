@@ -3,20 +3,31 @@
      COLORS
   ======================================== */
 
-  --color-bg: #e8e7ee;
-  --color-surface: #e4e3dc;
-  --color-surface-hover: #dcdad2;
+  /* The one brand blue: identical to the WebGL hero canvas. */
+  --color-blue: #151fa0;
+  --color-paper: #f5f6fb;
+  --color-ink: #0b1240;
+  --color-signal: #b8ff3c;
 
-  --color-text: #171923;
-  --color-muted: #777985;
+  --color-bg: var(--color-blue);
+  --color-bg-deep: #0f1670;
+  --color-surface: rgba(245, 247, 255, 0.07);
+  --color-surface-hover: rgba(245, 247, 255, 0.12);
 
-  --color-primary: #3457db;
-  --color-primary-dark: #233fa8;
+  --color-text: #f5f7ff;
+  --color-muted: rgba(245, 247, 255, 0.62);
 
-  --color-accent: #ff7043;
+  /* Neon green is the "signal" colour: links, focus, active states. */
+  --color-primary: var(--color-signal);
+  --color-primary-dark: #d4ff86;
 
-  --color-border: rgba(23, 25, 35, 0.16);
-  --color-border-strong: rgba(23, 25, 35, 0.3);
+  --color-accent: #2b3bf2;
+
+  /* Hero field drawn by WebGL, passed in from palette.ts. */
+  --color-hero: var(--color-blue);
+
+  --color-border: rgba(245, 247, 255, 0.16);
+  --color-border-strong: rgba(245, 247, 255, 0.34);
 
   /* ========================================
      TYPOGRAPHY

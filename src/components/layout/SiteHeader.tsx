@@ -3,6 +3,7 @@ const navigation = [
   { label: 'About', href: '#about' },
   { label: 'Works', href: '#works' },
   { label: 'Playground', href: '#playground' },
+  { label: 'Certificates', href: '#certificates' },
   { label: 'Contact', href: '#contact' },
 ]
 

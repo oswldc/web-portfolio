@@ -71,8 +71,8 @@
   overflow: hidden;
 
   background:
-    radial-gradient(circle at center, #7891fa, transparent 65%),
-    linear-gradient(140deg, #4365e9, #20399c);
+    radial-gradient(circle at center, #3a49e8, transparent 65%),
+    linear-gradient(140deg, #2636d8, #151fa0);
 }
 
 .webgl-fallback-name {

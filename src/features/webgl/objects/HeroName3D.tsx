@@ -2,18 +2,13 @@ import { Suspense } from "react";
 
 import type { PointerRef } from "../types";
 
+import { HERO_BLUE } from "../../../styles/palette";
+
 import { Backdrop } from "./Backdrop";
 import { GlassWords } from "./GlassWords";
 import { Stickers } from "./Stickers";
 
 const FONT_URL = "/fonts/hero-name.typeface.json";
-
-/**
- * Warna background hero di CSS. Harus SAMA PERSIS (hex yang sama), karena
- * Backdrop menggambarnya apa adanya. Nilai ini diukur dari screenshot hero
- * Anda (#3223a3). Ganti kalau CSS-nya berbeda.
- */
-const HERO_BG = "#3223a3";
 
 interface HeroName3DProps {
   pointerRef: PointerRef;
@@ -33,7 +28,7 @@ export default function HeroName3D({
   return (
     <group>
       <Backdrop
-        color={HERO_BG}
+        color={HERO_BLUE}
         pointerRef={pointerRef}
         reduceMotion={reduceMotion}
       />

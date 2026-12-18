@@ -174,9 +174,17 @@ function WebGLStage() {
       </div>
 
       {/* FRONT LAYER: DOM */}
+      <div className="hero-greeting-layer">
+        <ScrambleOnHover
+          text="hello, i'm"
+          duration={850}
+          className="hero-role-scramble"
+        />
+      </div>
+
       <div className="hero-role-layer">
         <ScrambleOnHover
-          text="i'm a software developer"
+          text="a software developer"
           duration={850}
           className="hero-role-scramble"
         />

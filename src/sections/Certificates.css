@@ -1,0 +1,295 @@
+.certificates-section {
+  position: relative;
+  width: 100%;
+  padding: clamp(100px, 13vw, 180px) 0;
+
+  scroll-margin-top: 80px;
+}
+
+.certificates-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-inline: clamp(24px, 7vw, 110px);
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.certificates-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 48px;
+  margin-bottom: clamp(48px, 7vw, 88px);
+}
+
+.certificates-eyebrow {
+  display: inline-block;
+  margin-bottom: 24px;
+
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+
+  opacity: 0.6;
+}
+
+.certificates-title {
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(56px, 8vw, 108px);
+  font-weight: 600;
+  line-height: 0.88;
+  letter-spacing: -0.075em;
+}
+
+.certificates-title .accent {
+  opacity: 0.38;
+}
+
+.certificates-intro {
+  width: min(100%, 340px);
+  margin: 0 0 8px;
+
+  font-size: 15px;
+  line-height: 1.8;
+  opacity: 0.65;
+}
+
+/* ========================================
+   HORIZONTAL RAIL
+======================================== */
+
+.certificates-rail {
+  position: relative;
+}
+
+.certificates-pin {
+  position: sticky;
+  top: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(20px, 4vh, 40px);
+
+  min-height: 100vh;
+}
+
+.certificates-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.certificates-track {
+  display: flex;
+  gap: 28px;
+
+  width: max-content;
+
+  padding-inline: clamp(24px, 7vw, 110px);
+
+  will-change: transform;
+}
+
+.certificates-rail-footer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  padding-inline: clamp(24px, 7vw, 110px);
+}
+
+.certificates-rail-hint {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  color: var(--color-muted);
+}
+
+.certificates-rail-progress {
+  flex: 1;
+  height: 1px;
+  overflow: hidden;
+  background: rgba(245, 247, 255, 0.18);
+}
+
+.certificates-rail-progress span {
+  display: block;
+  height: 100%;
+  background: var(--color-primary);
+  transform-origin: left center;
+}
+
+/* Static fallback: no pin, no horizontal travel */
+
+.certificates-rail--static .certificates-pin {
+  position: static;
+  min-height: 0;
+}
+
+.certificates-rail--static .certificates-viewport {
+  overflow: visible;
+}
+
+.certificates-rail--static .certificates-track {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  width: auto;
+}
+
+/* ========================================
+   CARD
+======================================== */
+
+.certificate-card {
+  display: flex;
+  flex-direction: column;
+
+  flex: 0 0 clamp(300px, 30vw, 420px);
+
+  min-width: 0;
+  overflow: hidden;
+
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-surface);
+
+  transition:
+    border-radius 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.certificates-rail--static .certificate-card {
+  flex: initial;
+}
+
+.certificate-card:hover {
+  border-radius: 12px;
+  border-color: var(--color-border-strong);
+}
+
+.certificate-image {
+  display: grid;
+  place-items: center;
+
+  aspect-ratio: 16 / 9;
+  padding: clamp(24px, 4vw, 48px);
+
+  border-bottom: 1px solid var(--color-border);
+
+  background:
+    radial-gradient(circle at 50% 40%, rgb(43 59 242 / 14%), transparent 60%),
+    #f5f7ff;
+}
+
+.certificate-image img {
+  width: auto;
+  max-width: 100%;
+  max-height: 150px;
+  object-fit: contain;
+}
+
+.certificate-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+
+  padding: 24px;
+}
+
+.certificate-issuer {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  opacity: 0.55;
+}
+
+.certificate-body h3 {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.certificate-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  margin-top: auto;
+  padding-top: 10px;
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+
+  opacity: 0.65;
+}
+
+.certificate-verify {
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+
+  color: var(--color-primary);
+
+  transition: color var(--duration-fast);
+}
+
+.certificate-verify:hover {
+  color: var(--color-primary-dark);
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 900px) {
+  .certificates-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .certificates-intro {
+    max-width: 480px;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 640px) {
+  .certificates-section {
+    padding-block: 100px;
+  }
+
+  .certificates-container {
+    padding-inline: 22px;
+  }
+
+  .certificates-title {
+    font-size: clamp(52px, 15vw, 80px);
+  }
+
+  .certificates-track {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-inline: 22px;
+  }
+
+  .certificate-body {
+    padding: 20px;
+  }
+}
